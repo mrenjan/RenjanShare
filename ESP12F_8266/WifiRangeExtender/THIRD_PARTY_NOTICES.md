@@ -27,7 +27,7 @@ This compiled firmware (`WifiRangeExtender.bin`) includes or links against the f
 
 6. **ArduinoJson** — `ArduinoJson.h` *(Copyright (c) Benoit Blanchon)*
    - License: **MIT**
-   - Source: https://github.com/bblanchon/ArduinoJson
+   - Source: https://github.com/bblanchon/ArduinoJson version: 7.3.0
 
 7. **Standard C Library (`time.h` / newlib)** *(bundled with ESP8266 toolchain)*
    - License: Various BSD / permissive licenses
