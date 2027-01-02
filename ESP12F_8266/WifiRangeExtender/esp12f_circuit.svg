@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 610" width="1060" height="610" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .psu { fill: #ecfdf5; stroke: #047857; stroke-width: 2; }
+      .reg { fill: #fef3c7; stroke: #b45309; stroke-width: 2; }
+      .chip { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2.2; }
+      .ftdi { fill: #f3f4f6; stroke: #475569; stroke-width: 2; }
+      .wire-5v { stroke: #dc2626; stroke-width: 2.6; fill: none; }
+      .wire-3v3 { stroke: #ea580c; stroke-width: 2.6; fill: none; }
+      .wire-gnd { stroke: #1e293b; stroke-width: 2.6; fill: none; }
+      .wire-tx { stroke: #2563eb; stroke-width: 2.4; fill: none; }
+      .wire-rx { stroke: #16a34a; stroke-width: 2.4; fill: none; }
+      .res { fill: #fde68a; stroke: #92400e; stroke-width: 2; }
+      .cap-pol { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.8; }
+      .title { font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .lbl { font-size: 13px; font-weight: bold; fill: #0f172a; }
+      .pin { font-size: 12px; font-weight: bold; fill: #1e293b; }
+      .val { font-size: 11.5px; font-weight: bold; fill: #1e293b; }
+      .small { font-size: 11px; fill: #475569; }
+      .bom-hdr { font-size: 12.5px; font-weight: bold; fill: #0f172a; }
+      .bom-txt { font-size: 11.5px; fill: #334155; }
+    </style>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect class="bg" width="1060" height="610"/>
+  <rect class="card" x="14" y="14" width="1032" height="582" rx="12"/>
+
+  <!-- Header -->
+  <text class="title" x="38" y="48">ESP-12F / ESP-07S (ESP8266) — Simple 2-Resistor Circuit</text>
+  <text class="sub" x="38" y="70">5V / 2A Adapter → AMS1117-3.3 → 1000 µF (10V) + 0.1 µF → ESP-12F / ESP-07S (with optional USB-TTL Flashing Connections)</text>
+
+  <!-- ================= POWER RAIL & GROUND BUS ================= -->
+
+  <!-- +3.3V Top Rail -->
+  <path class="wire-3v3" d="M 358 178 L 385 178 L 385 112 L 580 112 L 580 165"/>
+  <text class="val" x="480" y="103" text-anchor="middle" fill="#c2410c">+3.3V Regulated Rail (MAX 3.6V)</text>
+
+  <!-- 3.3V Branch to VCC -->
+  <circle cx="430" cy="112" r="4" fill="#ea580c"/>
+  <path class="wire-3v3" d="M 430 112 L 430 330 L 620 330"/>
+
+  <!-- Common GND Bus -->
+  <line class="wire-gnd" x1="196" y1="398" x2="965" y2="398"/>
+  <text class="val" x="500" y="418" text-anchor="middle">Common Ground (GND / 0V)</text>
+
+  <!-- Ground Symbol -->
+  <line x1="196" y1="398" x2="196" y2="413" stroke="#1e293b" stroke-width="2.6"/>
+  <line x1="180" y1="413" x2="212" y2="413" stroke="#1e293b" stroke-width="2.6"/>
+  <line x1="186" y1="420" x2="206" y2="420" stroke="#1e293b" stroke-width="2.2"/>
+  <line x1="191" y1="427" x2="201" y2="427" stroke="#1e293b" stroke-width="1.8"/>
+
+  <!-- ================= 5V ADAPTER & REGULATOR ================= -->
+
+  <!-- 5V / 2A DC Adapter -->
+  <rect class="psu" x="38" y="152" width="128" height="104" rx="8"/>
+  <text class="lbl" x="102" y="187" text-anchor="middle">DC Adapter</text>
+  <text class="lbl" x="102" y="208" text-anchor="middle" fill="#047857">5V DC / 2A</text>
+  <text class="small" x="102" y="226" text-anchor="middle">(min. 1A)</text>
+  <text class="pin" x="156" y="182" text-anchor="end" fill="#dc2626">+5V</text>
+  <text class="pin" x="156" y="242" text-anchor="end">GND</text>
+
+  <!-- +5V Wire -->
+  <line class="wire-5v" x1="166" y1="178" x2="240" y2="178"/>
+  <text class="val" x="203" y="169" text-anchor="middle" fill="#b91c1c">+5V</text>
+
+  <!-- Adapter GND -->
+  <path class="wire-gnd" d="M 166 238 L 196 238 L 196 398"/>
+
+  <!-- Cin: 10 uF Input Cap -->
+  <circle cx="196" cy="178" r="4" fill="#dc2626"/>
+  <line class="wire-5v" x1="196" y1="178" x2="196" y2="202"/>
+  <line x1="183" y1="202" x2="209" y2="202" stroke="#0369a1" stroke-width="2.5"/>
+  <line x1="183" y1="210" x2="209" y2="210" stroke="#0369a1" stroke-width="2.5"/>
+  <line class="wire-gnd" x1="196" y1="210" x2="196" y2="238"/>
+  <circle cx="196" cy="238" r="4" fill="#1e293b"/>
+  <text class="small" x="213" y="210">10 µF</text>
+
+  <!-- AMS1117-3.3 Regulator -->
+  <rect class="reg" x="240" y="152" width="118" height="96" rx="8"/>
+  <text class="lbl" x="299" y="188" text-anchor="middle">AMS1117-3.3</text>
+  <text class="small" x="299" y="206" text-anchor="middle">3.3V / 1A LDO</text>
+  <text class="pin" x="250" y="182">IN</text>
+  <text class="pin" x="348" y="182" text-anchor="end">OUT</text>
+  <text class="pin" x="299" y="238" text-anchor="middle">GND</text>
+  <line class="wire-gnd" x1="299" y1="248" x2="299" y2="398"/>
+  <circle cx="299" cy="398" r="4" fill="#1e293b"/>
+
+  <!-- C1: 1000 uF / 10V Electrolytic (Output) -->
+  <circle cx="430" cy="330" r="4" fill="#ea580c"/>
+  <line class="wire-3v3" x1="430" y1="330" x2="430" y2="345"/>
+  <rect class="cap-pol" x="415" y="345" width="30" height="30" rx="3"/>
+  <line x1="415" y1="354" x2="445" y2="354" stroke="#0369a1" stroke-width="2.2"/>
+  <text x="421" y="352" font-size="9" font-weight="bold" fill="#dc2626">+</text>
+  <line class="wire-gnd" x1="430" y1="375" x2="430" y2="398"/>
+  <circle cx="430" cy="398" r="4" fill="#1e293b"/>
+  <text class="val" x="408" y="356" text-anchor="end">C1: 1000 µF</text>
+  <text class="small" x="408" y="370" text-anchor="end">10V Elec.</text>
+
+  <!-- C2: 0.1 uF Ceramic (Output) -->
+  <circle cx="500" cy="330" r="4" fill="#ea580c"/>
+  <line class="wire-3v3" x1="500" y1="330" x2="500" y2="356"/>
+  <line x1="487" y1="356" x2="513" y2="356" stroke="#0369a1" stroke-width="2.6"/>
+  <line x1="487" y1="364" x2="513" y2="364" stroke="#0369a1" stroke-width="2.6"/>
+  <line class="wire-gnd" x1="500" y1="364" x2="500" y2="398"/>
+  <circle cx="500" cy="398" r="4" fill="#1e293b"/>
+  <text class="val" x="520" y="358">C2: 0.1 µF</text>
+  <text class="small" x="520" y="372">(104 Ceramic)</text>
+
+  <!-- R1: 10k Pull-up for EN/CH_PD -->
+  <rect class="res" x="568" y="165" width="24" height="58" rx="3"/>
+  <line class="wire-3v3" x1="580" y1="223" x2="580" y2="246"/>
+  <line class="wire-3v3" x1="580" y1="246" x2="620" y2="246"/>
+  <text class="val" x="558" y="191" text-anchor="end">R1: 10 kΩ</text>
+  <text class="small" x="558" y="206" text-anchor="end">(Pull-up)</text>
+
+  <!-- ================= ESP-12F / ESP-07S MODULE ================= -->
+  <rect class="chip" x="620" y="132" width="196" height="232" rx="12"/>
+  <text class="lbl" x="718" y="160" text-anchor="middle" fill="#1d4ed8" font-size="15">ESP-12F / ESP-07S</text>
+  <text class="small" x="718" y="177" text-anchor="middle">(ESP8266EX • 4 MB Flash)</text>
+  <!-- Antenna Graphic Hint -->
+  <path d="M 678 140 L 688 140 L 688 146 L 698 146 L 698 140 L 708 140 L 708 146 L 718 146 L 718 140 L 728 140" fill="none" stroke="#1d4ed8" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Left Pins -->
+  <text class="pin" x="632" y="206" fill="#64748b">RESET</text>
+  <text class="pin" x="632" y="250">EN / CH_PD</text>
+  <text class="pin" x="632" y="334" fill="#ea580c">VCC (3.3V)</text>
+
+  <!-- Right Pins -->
+  <text class="pin" x="804" y="206" text-anchor="end" fill="#1d4ed8">TX</text>
+  <text class="pin" x="804" y="238" text-anchor="end" fill="#15803d">RX</text>
+  <text class="pin" x="804" y="274" text-anchor="end">GPIO 0</text>
+  <text class="pin" x="804" y="300" text-anchor="end" fill="#64748b">GPIO 2 (LED)</text>
+  <text class="pin" x="804" y="326" text-anchor="end">GPIO 15</text>
+  <text class="pin" x="804" y="352" text-anchor="end">GND</text>
+
+  <!-- ESP GND -->
+  <path class="wire-gnd" d="M 816 348 L 838 348 L 838 398"/>
+  <circle cx="838" cy="398" r="4" fill="#1e293b"/>
+
+  <!-- R2: 10k Pull-down for GPIO 15 -->
+  <path class="wire-gnd" d="M 816 322 L 882 322 L 882 332"/>
+  <rect class="res" x="871" y="332" width="22" height="48" rx="3"/>
+  <line class="wire-gnd" x1="882" y1="380" x2="882" y2="398"/>
+  <circle cx="882" cy="398" r="4" fill="#1e293b"/>
+  <text class="val" x="900" y="353">R2: 10 kΩ</text>
+  <text class="small" x="900" y="367">(Pull-down)</text>
+
+  <!-- Flash / Prog Switch on GPIO 0 to GND -->
+  <line class="wire-gnd" x1="816" y1="270" x2="862" y2="270"/>
+  <circle cx="862" cy="270" r="3.5" fill="#1e293b"/>
+  <line x1="862" y1="270" x2="906" y2="253" stroke="#0f172a" stroke-width="2.8"/>
+  <circle cx="912" cy="270" r="3.5" fill="#1e293b"/>
+  <path class="wire-gnd" d="M 912 270 L 965 270 L 965 398"/>
+  <circle cx="965" cy="398" r="4" fill="#1e293b"/>
+  <text class="val" x="888" y="246" text-anchor="middle">SW1: Flash Mode</text>
+  <text class="small" x="888" y="286" text-anchor="middle">(Open = Run)</text>
+
+  <!-- ================= USB-TTL PROGRAMMER (OPTIONAL FOR FLASHING) ================= -->
+  <rect class="ftdi" x="640" y="438" width="186" height="90" rx="8"/>
+  <text class="lbl" x="733" y="468" text-anchor="middle">USB-TTL Adapter</text>
+  <text class="small" x="733" y="485" text-anchor="middle">(3.3V Logic • Flashing Only)</text>
+  <text class="small" x="733" y="503" text-anchor="middle" fill="#b91c1c">Do NOT connect +5V / 3V3 pin</text>
+
+  <text class="pin" x="816" y="458" text-anchor="end" fill="#1d4ed8">RXD</text>
+  <text class="pin" x="816" y="484" text-anchor="end" fill="#15803d">TXD</text>
+  <text class="pin" x="816" y="510" text-anchor="end">GND</text>
+
+  <!-- TX (ESP) -> RXD (USB-TTL) -->
+  <path class="wire-tx" d="M 816 202 L 998 202 L 998 454 L 826 454"/>
+
+  <!-- RX (ESP) -> TXD (USB-TTL) -->
+  <path class="wire-rx" d="M 816 234 L 1018 234 L 1018 480 L 826 480"/>
+
+  <!-- GND (USB-TTL) -> Common GND -->
+  <path class="wire-gnd" d="M 826 506 L 1034 506 L 1034 398 L 965 398"/>
+  <circle cx="965" cy="398" r="4" fill="#1e293b"/>
+
+  <!-- ================= COMPONENT LIST (BOM) ================= -->
+  <rect x="38" y="438" width="572" height="136" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text class="bom-hdr" x="54" y="461">Component List (Manual Reset / Simple Run Mode)</text>
+
+  <text class="bom-txt" x="54" y="483">• U1: ESP-12F or ESP-07S (4 MB flash required)</text>
+  <text class="bom-txt" x="54" y="502">• U2: AMS1117-3.3 (3.3V / 1A voltage regulator)</text>
+  <text class="bom-txt" x="54" y="521">• PSU: 5V / 2A DC adapter (minimum 1A)</text>
+  <text class="bom-txt" x="54" y="540">• SW1: Switch on GPIO0 → GND (Close = Flash, Open = Run)</text>
+  <text class="bom-txt" x="54" y="559">• Tip: Toggle power (or briefly tap RESET to GND) after toggling SW1.</text>
+
+  <text class="bom-txt" x="336" y="483">• C1: 1000 µF / 10V electrolytic (+ to 3.3V)</text>
+  <text class="bom-txt" x="336" y="502">• C2: 0.1 µF (104) ceramic cap (near VCC)</text>
+  <text class="bom-txt" x="336" y="521">• Cin: 10 µF cap on 5V regulator input</text>
+  <text class="bom-txt" x="336" y="540">• R1, R2: 2 × 10 kΩ (EN↑, GPIO15↓)</text>
+</svg>
