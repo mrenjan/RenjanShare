@@ -4,77 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="sKiksk3v1O92Gc2KNpNgMsRS9Wj04oGBeo-CCI5wRMg"/>
-  <meta name="description" content="Free ESP8266 (ESP-12F / ESP-07S, 4MB) Wi-Fi Range Extender firmware with MAC allowlist firewall, port forwarding, OTA updates, and zero-heap stability.">
-  <title>ESP12F / ESP07S Wi-Fi Range Extender — Free Firmware (.bin)</title>
+  <meta name="description" content="RenjanShare — Free compiled ESP8266 / DIY electronics firmware releases and documentation by mrenjan.">
+  <title>RenjanShare — Free Firmware &amp; DIY Projects</title>
   <style>
-    * { box-sizing: border-box; }
+- { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: #f4f6f9;
       color: #1f2937;
       margin: 0;
       padding: 24px 14px;
-      line-height: 1.55;
+      line-height: 1.5;
     }
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
+    .container { max-width: 760px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    header h1 { margin: 0; font-size: 1.5rem; color: #111827; }
+    header p { margin: 2px 0 0; font-size: 0.92rem; color: #4b5563; }
+    .card {
       background: #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-      padding: 28px 24px;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e5e7eb;
     }
-    h1 { margin: 0 0 8px; font-size: 1.65rem; color: #111827; }
-    h2 { margin: 24px 0 10px; font-size: 1.15rem; color: #111827; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
-    p { margin: 8px 0; }
-    .subtitle { color: #4b5563; margin-bottom: 18px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    .card h2 { margin: 0 0 6px; font-size: 1.12rem; color: #111827; }
+    .card p { margin: 0 0 12px; font-size: 0.94rem; color: #374151; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn {
       display: inline-block;
-      padding: 11px 18px;
-      border-radius: 8px;
+      padding: 8px 14px;
+      border-radius: 6px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
-      transition: opacity 0.15s ease;
+      font-size: 0.88rem;
     }
     .btn:hover { opacity: 0.9; }
     .btn-primary { background: #2563eb; color: #ffffff; }
-    .btn-sponsor { background: #ea4aaa; color: #ffffff; }
     .btn-secondary { background: #e5e7eb; color: #1f2937; }
-    ul, ol { padding-left: 20px; margin: 8px 0; }
-    li { margin-bottom: 5px; }
-    code {
-      background: #f3f4f6;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 0.9em;
-    }
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 14px;
-      margin: 12px 0;
-      font-size: 0.93rem;
-    }
-    .note {
-      background: #fffbeb;
-      border-left: 4px solid #f59e0b;
-      padding: 10px 14px;
-      border-radius: 4px;
-      font-size: 0.92rem;
-      margin: 14px 0;
-    }
+    .btn-sponsor { background: #ea4aaa; color: #ffffff; }
     footer {
-      margin-top: 26px;
-      padding-top: 14px;
-      border-top: 1px solid #e5e7eb;
-      font-size: 0.85rem;
+      margin-top: 22px;
+      font-size: 0.84rem;
       color: #6b7280;
+      text-align: center;
     }
     footer a { color: #2563eb; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
@@ -82,75 +62,72 @@
 </head>
 <body>
   <main class="container">
-    <h1>ESP12F / ESP07S Wi-Fi Range Extender</h1>
-    <p class="subtitle">
-      A lightweight, zero-heap ESP8266 Wi-Fi extender firmware with incoming connection refusal (MAC allowlist),
-      local port forwarding, and OTA updates—no cloud or monthly fees.
-    </p>
-
-    <div class="actions">
-      <a class="btn btn-primary" href="./ESP12F_8266/WifiRangeExtender/WifiRangeExtender.ino.nodemcu.bin" download>
-        Download Firmware (.bin)
-      </a>
+    <header>
+      <div>
+        <h1>RenjanShare</h1>
+        <p>Free compiled firmware releases &amp; setup guides for DIY electronics projects.</p>
+      </div>
       <a class="btn btn-sponsor" href="https://github.com/sponsors/mrenjan" target="_blank" rel="noopener">
         Sponsor / Donate
       </a>
-      <a class="btn btn-secondary" href="https://github.com/mrenjan/RenjanShare" target="_blank" rel="noopener">
-        GitHub Repo
-      </a>
-    </div>
+    </header>
 
-    <h2>Key Features</h2>
-    <ul>
-      <li><strong>MAC Allowlist (Connection Refusal):</strong> Automatically block unauthorized devices, toggle trusted MACs live with checkboxes (no reboot), and inspect the last 5 blocked devices.</li>
-      <li><strong>Capacity &amp; Port Forwarding:</strong> Up to <strong>8 Wi-Fi clients</strong> and <strong>8 MAC rules</strong> with dynamic TCP/UDP port forwarding (set <code>Ext Port = 0</code> for Wi-Fi-only access).</li>
-      <li><strong>Stable DHCP:</strong> Static DHCP reservations per mapped MAC (60s lease) and safe duplicate-IP collision handling without dropping the AP.</li>
-      <li><strong>Security &amp; Maintenance:</strong> Dual AP/Admin passwords, HTTP Basic Auth, optional daily scheduled restart, OTA updates (<code>/update</code>), File Manager (<code>/files</code>), and live diagnostics (<code>/sysLogs</code>).</li>
-      <li><strong>Performance:</strong> Zero dynamic heap churn and zero <code>String</code> operations for reliable long-running uptime.</li>
-    </ul>
+    <!-- Project 1: ESP12F / ESP07S Wi-Fi Range Extender -->
+    <section class="card">
+      <h2>ESP12F / ESP07S Wi-Fi Range Extender</h2>
+      <p>
+        Lightweight, zero-heap ESP8266 (4 MB flash) Wi-Fi extender built for long-running stability—no cloud or fees.
+        Includes a MAC allowlist firewall to block unwanted devices, TCP/UDP port forwarding (up to 8 devices),
+        OTA updates, and a web setup UI.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="./ESP12F_8266/WifiRangeExtender/WifiRangeExtender.ino.nodemcu.bin" download>
+          Download .bin
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/mrenjan/RenjanShare/tree/main/ESP12F_8266/WifiRangeExtender" target="_blank" rel="noopener">
+          Folder &amp; Guide
+        </a>
+      </div>
+    </section>
 
-    <h2>Board &amp; Flashing Settings</h2>
-    <div class="info-grid">
-      <div><strong>Boards:</strong> ESP-12F / ESP-07S (4 MB flash)</div>
-      <div><strong>Flash Layout:</strong> <code>4MB (FS:2MB OTA:~1019KB)</code></div>
-      <div><strong>MMU:</strong> <code>32KB cache + 32KB IRAM (balanced)</code></div>
-      <div><strong>CPU Clock:</strong> <code>80 MHz</code> (switchable to 160 MHz in UI)</div>
-    </div>
+    <!-- Project 2: ESP12F Birthday Clock, Weather & Utility Tracker -->
+    <section class="card">
+      <h2>ESP12F Birthday Clock, Weather &amp; Utility Tracker</h2>
+      <p>
+        ESP8266 (4 MB flash) 16x2 I2C LCD clock with NTP/offline time, OpenWeatherMap updates,
+        birthday &amp; anniversary rotation, 10 alarms/15 reminders, utility expense tracking,
+        active buzzer with touch/PTT stop, Web OTA, and Telegram bot commands. Released under GPL-3.0.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="./ESP12F_8266/BirthdayClockWeatherNTP/BirthdayClockWeatherNTP.ino.bin" download>
+          Download .bin
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/mrenjan/RenjanShare/tree/main/ESP12F_8266/BirthdayClockWeatherNTP" target="_blank" rel="noopener">
+          Folder &amp; Guide
+        </a>
+      </div>
+    </section>
 
-    <h2>Default Details (First Boot)</h2>
-    <div class="info-grid">
-      <div><strong>Wi-Fi Name (AP):</strong> <code>ESP_EXT_XXXXXX</code></div>
-      <div><strong>Wi-Fi Password:</strong> <code>76543217</code></div>
-      <div><strong>Setup URL:</strong> <code>http://192.168.4.1/</code></div>
-      <div><strong>Admin Login:</strong> <code>admin</code> / <code>76543217</code></div>
-    </div>
-
-    <h2>Quick Setup Guide</h2>
-    <ol>
-      <li>Connect to <code>ESP_EXT_XXXXXX</code> using password <code>76543217</code> (temporarily turn off mobile data/VPN if the page won't open).</li>
-      <li>Open <code>http://192.168.4.1/</code> (use <code>http://</code>, not <code>https://</code>) and sign in as <code>admin</code> / <code>76543217</code>.</li>
-      <li>Click <strong>Scan Networks</strong>, select your main router Wi-Fi, and enter its password.</li>
-      <li>Change both the <strong>Extender Wi-Fi (AP)</strong> and <strong>Admin Web</strong> passwords (8–31 characters).</li>
-      <li>Click <strong>Save &amp; Restart</strong> and wait ~15–20 seconds.</li>
-      <li>To map devices or enable the MAC allowlist, open <strong>Manage Sensor Port Forwarding</strong> (<code>/portmap</code>) and avoid using port <code>80</code> as an <code>Ext Port</code>.</li>
-    </ol>
-
-    <h2>Forgot Admin Password</h2>
-    <div class="note">
-      This firmware includes an offline <strong>Forgot Password?</strong> page (<code>/forgot_password</code>).
-      Contact the developer with your device's Chip ID and reset counter to receive a one-time reset code, then set your own new password.
-      The developer cannot view your existing password. Because this is a shared binary, reset codes are intended for convenience rather than high-security environments—always keep a strong Wi-Fi password on your network.
-    </div>
+    <!-- Copy-paste template for future projects:
+    <section class="card">
+      <h2>Project Name Here</h2>
+      <p>
+        2–3 line description explaining what the firmware does, supported hardware,
+        and why someone would use it.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="./FOLDER/FILE.bin" download>Download .bin</a>
+        <a class="btn btn-secondary" href="https://github.com/mrenjan/RenjanShare/tree/main/FOLDER" target="_blank" rel="noopener">
+          Folder &amp; Guide
+        </a>
+      </div>
+    </section>
+    -->
 
     <footer>
-      <p>
-        Binary release provided free for personal use and redistribution, <strong>"as-is" without warranty</strong>. Source code remains private.
-        Open-source components (ESP8266 Arduino Core, Espressif Non-OS SDK, lwIP, LittleFS, BearSSL, ArduinoJson) are credited in
-        <a href="./THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.
-      </p>
-      <p>
-        Support development: <a href="https://github.com/sponsors/mrenjan" target="_blank" rel="noopener">github.com/sponsors/mrenjan</a>
-      </p>
+      Binaries are provided free <strong>"as-is" without warranty</strong>.
+      See each project's folder for license details. &middot;
+      <a href="https://github.com/mrenjan/RenjanShare" target="_blank" rel="noopener">GitHub Repository</a>
     </footer>
   </main>
 </body>
