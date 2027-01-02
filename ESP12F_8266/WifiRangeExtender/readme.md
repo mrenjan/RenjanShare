@@ -76,6 +76,19 @@ The standout feature of this extender is **owner-controlled access**:
 
 ### Other Key Features
 - **Capacity & Port Forwarding (`/portmap`):** Up to **8 simultaneous Wi-Fi clients** and **8 MAC rules** with dynamic TCP/UDP port forwarding. Use unique external ports like `8081`, `8082`, `8083` *(never use `80`, or you will override the extender's admin page)*. Enter **`0`** (or blank) for Wi-Fi-only access without port forwarding.
+
+### Important: NAT Mode (No Transparent IP Bridge)
+This extender (`WifiRangeExtender`, **single-hop** — *not* `WifiCascadeExtender`) operates as a **NAT/NAPT device**, not a transparent Layer-2 bridge. Devices connected to the extender sit on its own private subnet (e.g., `192.168.4.x`), so your **main router cannot directly see or reach their private IPs**. To access a downstream device from your main Wi-Fi network, map its **MAC address to an external port** in `/portmap` and open the extender's URL with that port number.
+
+**Example:**
+Suppose a sensor with MAC `AA:BB:CC:DD:EE:FF` is connected to the extender and runs its own web page on port `80`.
+
+| MAC Address | Ext Port | Result |
+| :--- | :--- | :--- |
+| `AA:BB:CC:DD:EE:FF` | `8081` | Accessible from main Wi-Fi via `http://<Extender-Modem-IP>:8081/` or `http://ESP_EXT_XXXXXX.local:8081/` |
+| `11:22:33:44:55:66` | `0` *(or blank)* | Wi-Fi / internet access only (no incoming port forwarding) |
+
+*(All mapped devices forward to the single **Target Device Port (Common Internal Port)** on the main page, default `80`.)*
 - **Stable DHCP & Collision Handling:** Deterministic static DHCP reservations per mapped MAC (`60s` lease) and safe single-client deauth on duplicate-IP collisions without dropping the entire SoftAP.
 - **Dual Passwords & Security:** Separate Wi-Fi AP and Admin web passwords, HTTP Basic Auth, and an offline **Forgot Password?** reset page (`/forgot_password`).
 - **Maintenance & Diagnostics:**
